@@ -1,0 +1,76 @@
+{
+  "title": "Apple App Store Reviews & Pain-Point Analyzer Input",
+  "description": "Configure one or more iOS apps (by App Name, App Store URL, or numeric App ID), target country storefronts, star rating filters, and review limits.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "apps": {
+      "title": "Apps (Name, App Store URL, or Numeric ID)",
+      "type": "array",
+      "description": "List of iOS apps to analyze. Accepts plain app names (e.g. 'Notion'), full Apple App Store URLs, or numeric track IDs (e.g. '1232780281').",
+      "editor": "stringList",
+      "prefill": [
+        "Notion",
+        "https://apps.apple.com/us/app/duolingo-language-lessons/id570060128"
+      ],
+      "default": [
+        "Notion"
+      ]
+    },
+    "countries": {
+      "title": "Country Storefronts (ISO 2-letter codes)",
+      "type": "array",
+      "description": "Two-letter Apple App Store storefront codes to extract reviews from (e.g. us, gb, ca, au, de, fr, jp, cn).",
+      "editor": "stringList",
+      "prefill": [
+        "us"
+      ],
+      "default": [
+        "us"
+      ]
+    },
+    "maxReviewsPerAppCountry": {
+      "title": "Max Reviews per App & Country",
+      "type": "integer",
+      "description": "Maximum number of unique reviews to extract per app per country storefront (1 to 1000; automatically combines mostrecent and mosthelpful feeds when above 500).",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 100
+    },
+    "sortBy": {
+      "title": "Primary Sort Order",
+      "type": "string",
+      "description": "Primary feed order from Apple App Store RSS: 'mostrecent' for latest feedback or 'mosthelpful' for highest-voted reviews.",
+      "enum": [
+        "mostrecent",
+        "mosthelpful"
+      ],
+      "default": "mostrecent"
+    },
+    "minRating": {
+      "title": "Minimum Star Rating (1-5)",
+      "type": "integer",
+      "description": "Only return reviews with a star rating greater than or equal to this value (1 to 5).",
+      "minimum": 1,
+      "maximum": 5,
+      "default": 1
+    },
+    "maxRating": {
+      "title": "Maximum Star Rating (1-5)",
+      "type": "integer",
+      "description": "Only return reviews with a star rating less than or equal to this value (set to 2 or 3 to focus strictly on complaints & churn triggers).",
+      "minimum": 1,
+      "maximum": 5,
+      "default": 5
+    },
+    "includePainAnalysis": {
+      "title": "Enable Pain-Point & Version Regression Analysis",
+      "type": "boolean",
+      "description": "Automatically classify every review into deterministic product pain categories (crash_bug, pricing_billing, ads_paywall, login_sync, ux_performance, customer_support, feature_request) and write an executive SUMMARY JSON to Key-Value Store.",
+      "default": true
+    }
+  },
+  "required": [
+    "apps"
+  ]
+}

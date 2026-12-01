@@ -1,0 +1,44 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "appId": { "type": "string", "title": "App ID", "description": "Apple numeric track ID." },
+      "appName": { "type": "string", "title": "App Name", "description": "Official App Store name." },
+      "country": { "type": "string", "title": "Country", "description": "Two-letter App Store storefront code." },
+      "reviewId": { "type": "string", "title": "Review ID", "description": "Unique Apple review identifier." },
+      "rating": { "type": "integer", "title": "Rating (1-5)", "description": "User star rating from 1 to 5." },
+      "sentiment": { "type": "string", "title": "Sentiment", "description": "Deterministic rating sentiment (negative, neutral, positive)." },
+      "painCategories": { "type": "array", "title": "Pain Categories", "description": "Detected product pain-point or feature-request tags." },
+      "version": { "type": "string", "title": "App Version", "description": "iOS app version reviewed." },
+      "title": { "type": "string", "title": "Title", "description": "Review headline." },
+      "text": { "type": "string", "title": "Review Text", "description": "Full review body text." },
+      "author": { "type": "string", "title": "Author", "description": "Reviewer nickname." },
+      "updatedAt": { "type": "string", "title": "Updated At", "description": "ISO timestamp of the review." },
+      "voteCount": { "type": "integer", "title": "Votes", "description": "Total helpfulness votes." },
+      "reviewUrl": { "type": "string", "title": "Review URL", "description": "Direct Apple App Store link." }
+    },
+    "required": ["appId", "country", "reviewId", "rating", "text"]
+  },
+  "views": {
+    "overview": {
+      "title": "Reviews & Pain-Point Overview",
+      "transformation": {
+        "fields": ["appName", "country", "rating", "version", "painCategories", "title", "text", "updatedAt"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "appName": { "label": "App", "format": "text" },
+          "country": { "label": "Store", "format": "text" },
+          "rating": { "label": "Stars", "format": "number" },
+          "version": { "label": "Version", "format": "text" },
+          "painCategories": { "label": "Pain Tags", "format": "array" },
+          "title": { "label": "Title", "format": "text" },
+          "text": { "label": "Review", "format": "text" },
+          "updatedAt": { "label": "Date", "format": "date" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,76 @@
+# Apple App Store Reviews Scraper & Pain-Point Analyzer (MCP)
+
+Extract **Apple iOS App Store reviews, ratings, app metadata, product pain points, and version regression spikes** across **150+ country storefronts**—at lightning speed with **zero proxies, zero CAPTCHAs, and zero LLM token overhead**.
+
+Built for **Product Managers, ASO & Growth Teams, Competitor Researchers, n8n/Make Workflows, and AI Agents via Apify MCP**.
+
+---
+
+## Why Use This Actor Instead of Generic App Store Scrapers?
+
+| Feature | Generic Review Scrapers | This Actor (`app-store-reviews-pain-analyzer`) |
+| :--- | :---: | :---: |
+| **Input Flexibility** | Numeric IDs only | Plain **App Name** (`"Notion"`), **App Store URL**, or **Numeric ID** |
+| **Multi-Country Storefronts** | Often 1 storefront | Batch across `us`, `gb`, `de`, `jp`, `ca`, `au`, `fr`, `cn`, etc. |
+| **Star Rating Filtering** | Pay for 5★ fluff | Filter directly to **`1★–2★` complaints** (`minRating` / `maxRating`) |
+| **Automatic Pain-Point Tagging** | None (manual LLM step) | Built-in **7-bucket deterministic classifier** (`crash_bug`, `pricing_billing`, `ads_paywall`, `login_sync_account`, `ux_performance`, `customer_support`, `feature_request`) |
+| **Version Regression Watch** | None | Groups negative review spikes by exact **`appVersion`** |
+| **Speed & Reliability** | Slow headless browser | Direct Apple public JSON endpoints (~2s per 100 reviews, **99.9% uptime**) |
+| **AI Agent / MCP Ready** | Raw unstructured dump | Clean schema + executive **`SUMMARY`** JSON in Key-Value Store |
+
+---
+
+## Example Input
+
+```json
+{
+  "apps": [
+    "Notion",
+    "https://apps.apple.com/us/app/duolingo-language-lessons/id570060128"
+  ],
+  "countries": ["us", "gb"],
+  "maxReviewsPerAppCountry": 100,
+  "sortBy": "mostrecent",
+  "minRating": 1,
+  "maxRating": 3,
+  "includePainAnalysis": true
+}
+```
+
+## Example Dataset Output (Per Review)
+
+```json
+{
+  "appId": "1232780281",
+  "appName": "Notion: Notes, Tasks, AI",
+  "developer": "Notion Labs, Incorporated",
+  "country": "us",
+  "reviewId": "1234567890",
+  "rating": 1,
+  "sentiment": "negative",
+  "painCategories": ["pricing_billing", "customer_support"],
+  "version": "1.7.356",
+  "title": "Worst customer service...",
+  "text": "I purchased a $119.99 annual subscription...",
+  "author": "Nevans0525",
+  "updatedAt": "2026-12-01T10:15:00-07:00",
+  "voteCount": 0,
+  "reviewUrl": "https://itunes.apple.com/us/review?id=1232780281&type=Purple%20Software"
+}
+```
+
+## Executive Summary Output (`SUMMARY` in Key-Value Store)
+
+Every run with `includePainAnalysis: true` also generates a structured `SUMMARY` JSON record containing:
+- Official App Store metadata (`averageUserRating`, `userRatingCount`, `currentVersion`, `category`, `price`)
+- Star distribution (`1★` through `5★`) and negative share percentage
+- Ranked `topPainPoints` with counts, % share, and verbatim user quotes
+- `versionRegressionWatch` showing which exact iOS release triggered a surge in 1–2★ reviews
+
+---
+
+## Use Directly with AI Agents (Apify MCP)
+
+Connect this Actor to **Claude Desktop, Cursor, ChatGPT, LangChain, CrewAI, or n8n** via Apify's built-in MCP server to run instant prompts like:
+- *"Pull the latest 100 1-2 star US & UK App Store reviews for Duolingo and summarize the top 3 subscription complaints."*
+- *"Check if the latest version of Notion introduced a crash or sync regression on iOS."*

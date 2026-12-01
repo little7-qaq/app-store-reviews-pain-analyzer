@@ -1,0 +1,20 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "App Store Reviews & Pain-Point Analysis Results",
+  "description": "Structured iOS App Store reviews with automatic pain-point tags, plus an executive pain-point and version-regression summary.",
+  "type": "object",
+  "properties": {
+    "reviewsDataset": {
+      "type": "string",
+      "title": "Extracted Reviews Dataset",
+      "description": "JSON dataset containing all extracted and tagged Apple App Store reviews.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?format=json"
+    },
+    "executiveSummary": {
+      "type": "string",
+      "title": "Pain-Point & Version Regression Summary",
+      "description": "Executive JSON summary of app metadata, star distribution, top pain-point buckets, and negative review spikes by app version.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}

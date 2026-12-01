@@ -1,0 +1,14 @@
+{
+  "name": "app-store-reviews-pain-analyzer",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Fast, zero-proxy Apple App Store Reviews Scraper & Deterministic Pain-Point / Version-Regression Analyzer for PMs, ASO teams, and AI Agents (MCP).",
+  "main": "src/main.mjs",
+  "scripts": {
+    "start": "node src/main.mjs",
+    "test": "node test/smoke.mjs"
+  },
+  "dependencies": {
+    "apify": "^3.4.0"
+  }
+}

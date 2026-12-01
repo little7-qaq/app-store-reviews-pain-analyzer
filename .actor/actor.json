@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "app-store-reviews-pain-analyzer",
+  "title": "Apple App Store Reviews Scraper & Pain-Point Analyzer (MCP)",
+  "description": "Extract Apple App Store reviews & metadata across 150+ countries by App Name, URL, or ID—plus automatic 0-LLM pain-point tagging (bugs, billing, paywalls, crashes, feature requests) and version regression detection. Fast, zero-proxy, MCP-ready.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}
