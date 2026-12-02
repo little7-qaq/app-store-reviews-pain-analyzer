@@ -74,3 +74,12 @@ Every run with `includePainAnalysis: true` also generates a structured `SUMMARY`
 Connect this Actor to **Claude Desktop, Cursor, ChatGPT, LangChain, CrewAI, or n8n** via Apify's built-in MCP server to run instant prompts like:
 - *"Pull the latest 100 1-2 star US & UK App Store reviews for Duolingo and summarize the top 3 subscription complaints."*
 - *"Check if the latest version of Notion introduced a crash or sync regression on iOS."*
+
+
+---
+
+## More Tools by GeoFix Labs (Apify Store & MCP)
+
+- **Apple App Store Reviews & Pain-Point Analyzer (MCP)**: https://apify.com/geofix-labs/app-store-reviews-pain-analyzer
+- **Shopify Store Intelligence, Catalog & Pricing Scraper (MCP)**: https://apify.com/geofix-labs/shopify-store-intelligence-scraper
+- **E-Commerce GEO (/llms.txt, Schema) & EU EAA Auto-Fix (MCP)**: https://apify.com/geofix-labs/ecommerce-geo-eaa-autofix-mcp
