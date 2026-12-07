@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apple App Store Reviews Scraper &amp; Pain-Point Analyzer (MCP) — GeoFix Labs</title>
+  <meta name="description" content="Extract iOS App Store reviews across 150+ countries, detect version regression spikes, and classify 7 deterministic user pain-point buckets with zero LLM tokens." />
+  <style>
+    :root { --bg:#0c111d; --card:#141c2f; --border:#253252; --text:#eef2ff; --muted:#9aa8c7; --accent:#6366f1; --ok:#22c55e; --bad:#f43f5e; --warn:#f59e0b; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .wrap { max-width:1060px; margin:0 auto; padding:48px 20px 80px; }
+    .badge { display:inline-block; padding:4px 12px; border-radius:999px; background:rgba(99,102,241,.18); color:#a5b4fc; font-size:13px; font-weight:600; border:1px solid rgba(99,102,241,.4); margin-bottom:16px; }
+    h1 { font-size:clamp(28px,4vw,44px); line-height:1.15; margin-bottom:16px; letter-spacing:-.02em; }
+    .sub { color:var(--muted); font-size:17px; max-width:780px; margin-bottom:28px; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:36px; }
+    .btn { display:inline-flex; align-items:center; gap:8px; padding:12px 20px; border-radius:10px; font-weight:600; text-decoration:none; font-size:15px; }
+    .btn-primary { background:var(--accent); color:#fff; }
+    .btn-primary:hover { background:#4f46e5; }
+    .btn-cn { background:#10b981; color:#042419; }
+    .btn-cn:hover { background:#059669; color:#fff; }
+    .btn-ghost { background:var(--card); color:var(--text); border:1px solid var(--border); }
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-bottom:32px; }
+    .stat { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; }
+    .stat .num { font-size:30px; font-weight:800; color:#fff; }
+    .stat .lbl { font-size:13px; color:var(--muted); margin-top:4px; }
+    .section-title { font-size:22px; margin:34px 0 14px; }
+    .table-wrap { overflow-x:auto; background:var(--card); border:1px solid var(--border); border-radius:14px; }
+    table { width:100%; border-collapse:collapse; font-size:14px; }
+    th, td { text-align:left; padding:12px 15px; border-bottom:1px solid var(--border); vertical-align:top; }
+    th { color:var(--muted); font-weight:600; background:rgba(255,255,255,.02); }
+    tr:last-child td { border-bottom:none; }
+    .tag { display:inline-block; padding:2px 8px; border-radius:6px; font-size:12px; font-weight:600; background:rgba(244,63,94,.16); color:#fda4af; }
+    .tag-v { background:rgba(99,102,241,.2); color:#c7d2fe; }
+    pre { background:#070b14; border:1px solid var(--border); border-radius:12px; padding:18px; overflow-x:auto; color:#cbd5ff; font-size:13px; }
+    .cn-box { margin-top:40px; background:linear-gradient(135deg,rgba(16,185,129,.12),rgba(99,102,241,.12)); border:1px solid rgba(16,185,129,.35); border-radius:16px; padding:26px; }
+    .cn-box h2 { font-size:20px; margin-bottom:8px; }
+    .cn-box p { color:var(--muted); font-size:14px; margin-bottom:16px; }
+    footer { margin-top:52px; padding-top:24px; border-top:1px solid var(--border); color:var(--muted); font-size:13px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+    footer a { color:#a5b4fc; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">Apify Store &amp; MCP Ready · Zero Proxies · Zero LLM Cost</span>
+    <h1>Uncover Hidden 1★–2★ Version Regressions Behind 4.7★ App Store Ratings</h1>
+    <p class="sub">
+      Pull Apple iOS App Store reviews across 150+ storefronts by plain App Name, URL, or ID—with deterministic 7-bucket pain-point tagging and automatic per-version regression detection in ~2 seconds per 100 reviews.
+    </p>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://apify.com/geofix-labs/app-store-reviews-pain-analyzer" target="_blank" rel="noopener">Try Free on Apify Store &amp; MCP &rarr;</a>
+      <a class="btn btn-cn" href="https://mbd.pub/o/author-bW6Smm5qaA==" target="_blank" rel="noopener">中文工具商店 &amp; 实战资料包</a>
+      <a class="btn btn-ghost" href="https://github.com/little7-qaq/app-store-reviews-pain-analyzer" target="_blank" rel="noopener">GitHub Repository</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">~2s</div><div class="lbl">Per 100 reviews via direct Apple JSON</div></div>
+      <div class="stat"><div class="num">150+</div><div class="lbl">Country storefronts (us, gb, jp, de, cn...)</div></div>
+      <div class="stat"><div class="num">7 Buckets</div><div class="lbl">Deterministic pain-point tags (0 LLM cost)</div></div>
+      <div class="stat"><div class="num">MCP</div><div class="lbl">Native Claude, Cursor, ChatGPT &amp; n8n tool</div></div>
+    </div>
+
+    <h2 class="section-title">Live Verified Run Snapshots (Real App Store Data)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>App &amp; Storefront</th>
+            <th>Storefront Avg</th>
+            <th>Recent 1★–2★ Spike</th>
+            <th>Top Regression Version</th>
+            <th>Top Detected Pain Points</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Notion: Notes, Tasks, AI</strong> (US)</td>
+            <td>4.77★ (90,864 ratings)</td>
+            <td><span class="tag">73.3% negative</span> (44 / 60 recent)</td>
+            <td><span class="tag tag-v">v1.7.356</span> (88.9% 1–2★)</td>
+            <td><code>crash_bug</code> (28.3%), <code>ux_performance</code> (18.3%), <code>login_sync_account</code> (5.0%)</td>
+          </tr>
+          <tr>
+            <td><strong>APTV</strong> (US &amp; CN)</td>
+            <td>4.33★ / 4.35★</td>
+            <td><span class="tag">43.8% US / 42.0% CN</span></td>
+            <td><span class="tag tag-v">v1.5.13</span></td>
+            <td><code>crash_bug</code>, <code>pricing_billing</code>, CarPlay/casting regressions &amp; pro restore issues</td>
+          </tr>
+          <tr>
+            <td><strong>UHF — IPTV Player</strong> (US)</td>
+            <td>4.70★ (3,601 ratings)</td>
+            <td>12.0% negative (12 / 100)</td>
+            <td><span class="tag tag-v">v2.10.0</span></td>
+            <td><code>crash_bug</code> (15), <code>pricing_billing</code> (15), <code>login_sync_account</code> (13)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="section-title">One-Click Apify MCP / API Input</h2>
+    <pre>{
+  "apps": ["Notion", "https://apps.apple.com/us/app/duolingo-language-lessons/id570060128"],
+  "countries": ["us", "gb"],
+  "maxReviewsPerAppCountry": 100,
+  "sortBy": "mostrecent",
+  "minRating": 1,
+  "maxRating": 3,
+  "includePainAnalysis": true
+}</pre>
+
+    <div class="cn-box">
+      <h2>独立开发者 / 产品经理 / 跨境团队中文方案</h2>
+      <p>想快速导出竞品 App 全球 1~2★ 差评 Excel 痛点表，或获取全套 AI 效率工具（WorkBuddy / Claude Code 实战手册、Shopify 竞品拆解包）？访问 GeoFix Labs 官方中文面包多货架，24 小时自动发货。</p>
+      <a class="btn btn-cn" href="https://mbd.pub/o/author-bW6Smm5qaA==" target="_blank" rel="noopener">前往 GeoFix Labs 中文商店 &rarr;</a>
+    </div>
+
+    <footer>
+      <div>Built by <strong>GeoFix Labs</strong> · Listed on TensorBlock &amp; Sagargupta16 MCP Directories</div>
+      <div>
+        <a href="https://little7-qaq.github.io/shopify-store-intelligence-scraper/">Shopify Intelligence</a> ·
+        <a href="https://little7-qaq.github.io/geofix-llmstxt-toolkit/">GeoFix GEO Toolkit</a> ·
+        <a href="https://apify.com/geofix-labs">Apify Profile</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

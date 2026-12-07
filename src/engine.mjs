@@ -69,7 +69,7 @@ async function fetchJson(url, timeoutMs = 15000) {
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
     const res = await fetch(url, {
-      headers: { 'User-Agent': UA, Accept: 'application/json' },
+      headers: { Accept: 'application/json' },
       redirect: 'follow',
       signal: ctrl.signal,
     });
@@ -174,18 +174,21 @@ export async function fetchAppStoreReviews({
   includePainAnalysis = true,
 }) {
   const cc = String(country || 'us').toLowerCase().slice(0, 2);
-  const sortOrderList =
-    maxReviews > 500
-      ? [sortBy, sortBy === 'mostrecent' ? 'mosthelpful' : 'mostrecent']
-      : [sortBy];
+  const normalizeSort = (s) => (String(s || '').toLowerCase() === 'mosthelpful' ? 'mostHelpful' : 'mostRecent');
+  const primarySort = normalizeSort(sortBy);
+  const secondarySort = primarySort === 'mostRecent' ? 'mostHelpful' : 'mostRecent';
+  const sortOrderList = [primarySort, secondarySort];
 
   const seenIds = new Set();
   const reviews = [];
 
   for (const sortMode of sortOrderList) {
+    if (reviews.length >= maxReviews) break;
+    // Only fall back to secondary sort if primary returned fewer than maxReviews
     for (let page = 1; page <= 10; page++) {
       if (reviews.length >= maxReviews) break;
-      const url = `https://itunes.apple.com/${cc}/rss/customerreviews/page=${page}/id=${appMeta.appId}/sortby=${sortMode}/json`;
+      const pageSegment = page === 1 ? '' : `page=${page}/`;
+      const url = `https://itunes.apple.com/${cc}/rss/customerreviews/${pageSegment}id=${appMeta.appId}/sortBy=${sortMode}/json`;
       const res = await fetchJson(url, 15000);
       if (!res.ok || !res.data?.feed) break;
 

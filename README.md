@@ -1,5 +1,7 @@
 # Apple App Store Reviews Scraper & Pain-Point Analyzer (MCP)
 
+> **Live Sample Reports & Showcase**: https://little7-qaq.github.io/app-store-reviews-pain-analyzer/ · **Run Free on Apify Store / MCP**: https://apify.com/geofix-labs/app-store-reviews-pain-analyzer · **中文工具商店**: https://mbd.pub/o/author-bW6Smm5qaA==
+
 Extract **Apple iOS App Store reviews, ratings, app metadata, product pain points, and version regression spikes** across **150+ country storefronts**—at lightning speed with **zero proxies, zero CAPTCHAs, and zero LLM token overhead**.
 
 Built for **Product Managers, ASO & Growth Teams, Competitor Researchers, n8n/Make Workflows, and AI Agents via Apify MCP**.
