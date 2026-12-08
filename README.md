@@ -71,9 +71,22 @@ Every run with `includePainAnalysis: true` also generates a structured `SUMMARY`
 
 ---
 
-## Use Directly with AI Agents (Apify MCP)
+## Use Directly with AI Agents (Local `stdio` MCP or Apify Cloud MCP)
 
-Connect this Actor to **Claude Desktop, Cursor, ChatGPT, LangChain, CrewAI, or n8n** via Apify's built-in MCP server to run instant prompts like:
+Run locally via zero-dependency `stdio` MCP (`claude_desktop_config.json` / Cursor / Smithery / Glama):
+
+```json
+{
+  "mcpServers": {
+    "appstore-pain-analyzer": {
+      "command": "node",
+      "args": ["/path/to/app-store-reviews-pain-analyzer/src/mcp-server.mjs"]
+    }
+  }
+}
+```
+
+Or connect via **Apify's hosted MCP server** (`https://apify.com/geofix-labs/app-store-reviews-pain-analyzer`) in **Claude Desktop, Cursor, ChatGPT, LangChain, CrewAI, or n8n** to run instant prompts like:
 - *"Pull the latest 100 1-2 star US & UK App Store reviews for Duolingo and summarize the top 3 subscription complaints."*
 - *"Check if the latest version of Notion introduced a crash or sync regression on iOS."*
 

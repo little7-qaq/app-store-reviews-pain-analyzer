@@ -4,10 +4,20 @@
   "type": "module",
   "description": "Fast, zero-proxy Apple App Store Reviews Scraper & Deterministic Pain-Point / Version-Regression Analyzer for PMs, ASO teams, and AI Agents (MCP).",
   "main": "src/main.mjs",
+  "bin": {
+    "appstore-pain-mcp": "./src/mcp-server.mjs"
+  },
   "scripts": {
     "start": "node src/main.mjs",
+    "mcp": "node src/mcp-server.mjs",
     "test": "node test/smoke.mjs"
   },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/little7-qaq/app-store-reviews-pain-analyzer.git"
+  },
+  "homepage": "https://little7-qaq.github.io/app-store-reviews-pain-analyzer/",
   "dependencies": {
     "apify": "^3.4.0"
   }
