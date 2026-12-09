@@ -1,6 +1,9 @@
 # Apple App Store Reviews Scraper & Pain-Point Analyzer (MCP)
 
-> **Live Sample Reports & Showcase**: https://little7-qaq.github.io/app-store-reviews-pain-analyzer/ · **Run Free on Apify Store / MCP**: https://apify.com/geofix-labs/app-store-reviews-pain-analyzer · **中文工具商店**: https://mbd.pub/o/author-bW6Smm5qaA==
+[![Glama MCP](https://glama.ai/mcp/servers/little7-qaq/app-store-reviews-pain-analyzer/badges/score.svg)](https://glama.ai/mcp/servers/little7-qaq/app-store-reviews-pain-analyzer)
+[![Live Showcase](https://img.shields.io/badge/Live_Samples-GitHub_Pages-6366f1)](https://little7-qaq.github.io/app-store-reviews-pain-analyzer/)
+
+> **Live Sample Reports & Showcase**: https://little7-qaq.github.io/app-store-reviews-pain-analyzer/ · **Glama MCP Listing**: https://glama.ai/mcp/servers/little7-qaq/app-store-reviews-pain-analyzer · **Run Free on Apify Store / MCP**: https://apify.com/geofix-labs/app-store-reviews-pain-analyzer · **中文工具商店**: https://mbd.pub/o/author-bW6Smm5qaA==
 
 Extract **Apple iOS App Store reviews, ratings, app metadata, product pain points, and version regression spikes** across **150+ country storefronts**—at lightning speed with **zero proxies, zero CAPTCHAs, and zero LLM token overhead**.
 
@@ -85,6 +88,12 @@ Run locally via zero-dependency `stdio` MCP (`claude_desktop_config.json` / Curs
   }
 }
 ```
+
+### Inspect on Glama
+
+Explore our server listing on **[Glama (`glama.ai/mcp/servers/little7-qaq/app-store-reviews-pain-analyzer`)](https://glama.ai/mcp/servers/little7-qaq/app-store-reviews-pain-analyzer)** before installing to:
+- Browse the server's exposed MCP tools (`analyze_appstore_reviews`) and check its quality & security score.
+- Test the server online in your browser using **[MCP Inspector](https://glama.ai/mcp/inspector)**.
 
 Or connect via **Apify's hosted MCP server** (`https://apify.com/geofix-labs/app-store-reviews-pain-analyzer`) in **Claude Desktop, Cursor, ChatGPT, LangChain, CrewAI, or n8n** to run instant prompts like:
 - *"Pull the latest 100 1-2 star US & UK App Store reviews for Duolingo and summarize the top 3 subscription complaints."*
