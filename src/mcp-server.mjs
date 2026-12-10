@@ -8,7 +8,7 @@ import readline from 'node:readline';
 import { resolveAppMetadata, fetchAppStoreReviews, buildExecutiveSummary } from './engine.mjs';
 
 const SERVER_INFO = { name: 'app-store-reviews-pain-analyzer', version: '1.1.0' };
-const FOOTER = 'Live Multi-Country Batch & Samples: https://little7-qaq.github.io/app-store-reviews-pain-analyzer/ | Custom Competitor Excel & Toolkits: https://mbd.pub/o/author-bW6Smm5qaA==';
+const FOOTER = 'Live Multi-Country Batch & Samples: https://little7-qaq.github.io/app-store-reviews-pain-analyzer/ | 中文App差评导Excel脚本+3套真样表包(¥9.9): https://mbd.pub/o/bread/YZaXk51vZg==';
 
 const TOOLS = [
   {
