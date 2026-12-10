@@ -13,15 +13,24 @@ const FOOTER = 'Live Multi-Country Batch & Samples: https://little7-qaq.github.i
 const TOOLS = [
   {
     name: 'analyze_app_store_pain_points',
-    description: 'Fetch iOS App Store reviews for any app (by plain App Name, App Store URL, or numeric ID) across 150+ countries, classify 1-3 star complaints into 7 pain-point buckets, and detect per-version regression spikes.',
+    title: 'Analyze Apple App Store Reviews & Version Pain Points',
+    description: 'Read-only extraction of public iOS App Store reviews for any app (by plain App Name, App Store URL, or numeric ID) across 150+ country storefronts, classifying 1–3 star complaints into 7 deterministic pain-point buckets and detecting per-version regression spikes.',
     inputSchema: {
       type: 'object',
       properties: {
-        app: { type: 'string', description: 'App name (e.g. "Notion"), App Store URL, or numeric ID' },
-        country: { type: 'string', description: 'Two-letter storefront code (e.g. "us", "gb", "cn", "jp")', default: 'us' },
-        maxReviews: { type: 'number', description: 'Number of reviews to sample (10–200)', default: 50 },
+        app: { type: 'string', description: 'App name (e.g. "Notion"), Apple App Store URL, or numeric trackId' },
+        country: { type: 'string', description: 'Two-letter ISO country storefront code (e.g. "us", "gb", "cn", "jp")', default: 'us' },
+        maxReviews: { type: 'integer', description: 'Maximum recent reviews to sample (10–200)', minimum: 10, maximum: 200, default: 50 },
       },
       required: ['app'],
+      additionalProperties: false,
+    },
+    annotations: {
+      title: 'Analyze Apple App Store Reviews & Pain Points',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
     },
   },
 ];
@@ -57,6 +66,12 @@ rl.on('line', async (line) => {
       send({ jsonrpc: '2.0', id, result: {} });
     } else if (method === 'tools/list') {
       send({ jsonrpc: '2.0', id, result: { tools: TOOLS } });
+    } else if (method === 'resources/list') {
+      send({ jsonrpc: '2.0', id, result: { resources: [] } });
+    } else if (method === 'resources/templates/list') {
+      send({ jsonrpc: '2.0', id, result: { resourceTemplates: [] } });
+    } else if (method === 'prompts/list') {
+      send({ jsonrpc: '2.0', id, result: { prompts: [] } });
     } else if (method === 'tools/call') {
       if (params?.name !== 'analyze_app_store_pain_points') {
         throw new Error(`Unknown tool: ${params?.name}`);

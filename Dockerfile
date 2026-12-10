@@ -1,6 +1,6 @@
-FROM apify/actor-node:22
-COPY package*.json ./
-RUN npm --quiet set progress=false \
-    && npm install --omit=dev --omit=optional
-COPY . ./
-CMD npm start --silent
+FROM node:22-alpine
+WORKDIR /app
+COPY package.json ./
+COPY src ./src
+USER node
+ENTRYPOINT ["node", "src/mcp-server.mjs"]
