@@ -1,6 +1,6 @@
 {
   "name": "app-store-reviews-pain-analyzer",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "description": "Fast, zero-proxy Apple App Store Reviews Scraper & Deterministic Pain-Point / Version-Regression Analyzer for PMs, ASO teams, and AI Agents (MCP).",
   "main": "src/main.mjs",
@@ -20,5 +20,17 @@
   "homepage": "https://little7-qaq.github.io/app-store-reviews-pain-analyzer/",
   "dependencies": {
     "apify": "^3.4.0"
-  }
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "app-store",
+    "aso",
+    "product-management",
+    "sentiment-analysis",
+    "reviews"
+  ]
 }

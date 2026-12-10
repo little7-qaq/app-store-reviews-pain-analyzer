@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.little7-qaq/app-store-reviews-pain-analyzer",
+  "title": "Apple App Store Reviews & Pain-Point Analyzer (MCP)",
+  "description": "Zero-dependency Apple App Store (iOS & macOS) review pain-point & version-regression MCP server across 150+ country storefronts.",
+  "version": "1.1.0",
+  "repository": {
+    "url": "https://github.com/little7-qaq/app-store-reviews-pain-analyzer",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "docker.io/little7qaq/app-store-reviews-pain-analyzer:1.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

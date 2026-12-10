@@ -1,0 +1,43 @@
+name: MCP Cleanroom & Docker CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+jobs:
+  verify-mcp-cleanroom-and-docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Cleanroom zero-node_modules stdio MCP handshake (3 tools + instructions)
+        run: |
+          rm -rf node_modules
+          python3 - << 'PY'
+          import json, subprocess
+          reqs = "\n".join([
+              json.dumps({"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"ci","version":"1.0"}}}),
+              json.dumps({"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}),
+              json.dumps({"jsonrpc":"2.0","id":3,"method":"prompts/list","params":{}}),
+              json.dumps({"jsonrpc":"2.0","id":4,"method":"resources/list","params":{}}),
+          ]) + "\n"
+          p = subprocess.run(["node", "src/mcp-server.mjs"], input=reqs, text=True, capture_output=True, timeout=15, check=True)
+          msgs = [json.loads(line) for line in p.stdout.strip().splitlines()]
+          assert len(msgs) == 4, f"Expected 4 responses, got {len(msgs)}"
+          assert msgs[0]["result"]["instructions"], "Missing initialize instructions"
+          tools = msgs[1]["result"]["tools"]
+          assert len(tools) == 3, f"Expected 3 tools, got {len(tools)}"
+          print("Cleanroom stdio verified:", [t["name"] for t in tools])
+          PY
+      - name: Docker build & container stdio MCP handshake
+        run: |
+          docker build -t mcp-cleanroom-test .
+          printf '%s\n%s\n' \
+            '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"docker-ci","version":"1.0"}}}' \
+            '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}' \
+            | docker run --rm -i mcp-cleanroom-test | tee /tmp/docker-mcp-out.jsonl
+          grep -q '"tools"' /tmp/docker-mcp-out.jsonl
