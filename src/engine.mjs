@@ -194,7 +194,10 @@ export async function fetchAppStoreReviews({
 
       const rawEntries = res.data.feed.entry;
       const entries = Array.isArray(rawEntries) ? rawEntries : rawEntries ? [rawEntries] : [];
-      if (entries.length === 0) break;
+      if (entries.length === 0) {
+        if (page === 1) continue;
+        break;
+      }
 
       let addedThisPage = 0;
       for (const e of entries) {
